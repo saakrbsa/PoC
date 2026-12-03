@@ -1,0 +1,15 @@
+spring:
+    application:
+        name: service-discovery
+    web:
+        error:
+            include-stacktrace: never
+
+eureka:
+  client:
+    fetch-registry: false
+    register-with-eureka: false
+    registry-fetch-interval-seconds: 30
+
+server:
+  port: 8761
