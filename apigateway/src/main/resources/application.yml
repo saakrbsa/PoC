@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: apigateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: order
+              uri: lb://order
+              predicates:
+                - Path=/api/v1/order/**
+            - id: inventory
+              uri: lb://inventory
+              predicates:
+                - Path=/api/v1/inventory/**
+    loadbalancer:
+      cache:
+        ttl: 5
+
+server:
+  port: 9090
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka

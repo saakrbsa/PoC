@@ -52,13 +52,13 @@ public class InventoryServiceImpl implements InventoryService
     {
         List<InventoryResponse> responseDataList = new ArrayList<>();
 
-        List<Inventory> inventoryList = new ArrayList<>();
+        List<Inventory> inventoryList;
 
         if(!CollectionUtils.isEmpty(ids))
-            inventoryRepo.findAllById(ids);
+            inventoryList = inventoryRepo.findAllById(ids);
 
         else
-            inventoryRepo.findAll();
+            inventoryList = inventoryRepo.findAll();
 
         if(!CollectionUtils.isEmpty(inventoryList))
             inventoryList.forEach(i ->  {
@@ -78,6 +78,9 @@ public class InventoryServiceImpl implements InventoryService
         Inventory inventory = getInventoryById(id);
 
         BeanUtils.copyProperties(inventory, responseData);
+
+        System.out.println("inventory: " + inventory);
+        System.out.println("responseData: " + responseData);
 
         return new ApiDefaultResponse(responseData);
     }
